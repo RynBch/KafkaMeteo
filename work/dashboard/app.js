@@ -59,7 +59,6 @@ function render() {
   $('period').textContent = profiles.length ? profiles[0].reference_start.slice(0,4) + ' à ' + profiles[0].reference_end.slice(0,4) + ' · ERA5' : 'Historique en attente';
   $('anomalyCount').textContent = fmt(anomalies.length,0);
   const messages = [...data.errors];
-  if (logs.length === 1) messages.push('Une seule mesure courante est disponible : les points seront reliés lorsque de nouvelles observations arriveront.');
   $('notice').hidden = !messages.length; $('notice').textContent = messages.join(' ');
   lineChart('liveTemp', logs, 'temperature', 'event_time', '#b27d37');
   lineChart('liveWind', logs, 'windspeed', 'event_time', '#276782');
