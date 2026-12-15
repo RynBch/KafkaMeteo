@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kafka Meteo | Observatoire</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><span class="mark">KM</span><div>Kafka Météo<small>OBSERVATOIRE CLIMATIQUE</small></div></div><div class="status" id="status" role="status">Chargement des données</div></header>
+<main>
+<section class="intro"><div><p class="eyebrow">DU FLUX À LA TENDANCE</p><h1>La météo, dans son contexte.</h1><p>Mesures courantes, dix ans d’historique et écarts aux normales saisonnières.</p></div><label>Ville et pays<select id="city" aria-label="Ville et pays"></select></label></section>
+<div id="notice" class="notice" hidden></div>
+<section class="metrics" aria-label="Indicateurs principaux">
+<article><p>Dernière température</p><strong id="temperature">-</strong><small id="observed">Aucune mesure reçue</small></article>
+<article><p>Vent actuel</p><strong id="wind">-</strong><small>Mesuré en mètres par seconde</small></article>
+<article><p>Historique analysé</p><strong id="hours">-</strong><small id="period">Source Open-Meteo ERA5</small></article>
+<article><p>Anomalies détectées</p><strong id="anomalyCount">-</strong><small>Comparaison aux profils historiques</small></article>
+</section>
+<nav aria-label="Sections du tableau de bord"><button class="active" data-tab="live">Temps réel</button><button data-tab="history">Historique</button><button data-tab="profiles">Profils saisonniers</button><button data-tab="anomalies">Anomalies</button></nav>
+<section id="live" class="tab">
+<div class="grid"><article class="panel"><h2>Évolution de la température</h2><p>Mesures courantes conservées dans HDFS · °C</p><div id="liveTemp" class="chart"></div></article><article class="panel"><h2>Évolution de la vitesse du vent</h2><p>Mesures courantes conservées dans HDFS · m/s</p><div id="liveWind" class="chart"></div></article></div>
+<div class="grid"><article class="panel"><h2>Alertes par niveau</h2><p>Une mesure peut porter une alerte de vent et de chaleur.</p><div id="levels" class="chart"></div></article><article class="panel"><h2>Code météo le plus fréquent</h2><p>Calculé par pays à partir des logs HDFS.</p><div id="codes"></div><h3>Dernières fenêtres glissantes</h3><div id="windows"></div></article></div>
+</section>
+<section id="history" class="tab" hidden><div class="grid"><article class="panel"><h2>Température sur dix ans</h2><p>Moyenne quotidienne · °C</p><div id="historyTemp" class="chart"></div></article><article class="panel"><h2>Vent sur dix ans</h2><p>Moyenne quotidienne · m/s</p><div id="historyWind" class="chart"></div></article></div><article class="panel"><h2>Records climatiques locaux</h2><p>Extrêmes horaires pour la température et les rafales ; cumul journalier pour la pluie.</p><div id="records"></div></article></section>
+<section id="profiles" class="tab" hidden><div class="grid"><article class="panel"><h2>Profil saisonnier de température</h2><p>Moyenne mensuelle et intervalle entre les quantiles 25 et 75.</p><div id="seasonTemp" class="chart"></div></article><article class="panel"><h2>Probabilité historique d’alerte</h2><p>Part des heures de niveau 1 ou 2 · %</p><div id="seasonAlerts" class="chart"></div></article></div><article class="panel"><h2>Validation des douze mois</h2><div id="profileTable"></div></article></section>
+<section id="anomalies" class="tab" hidden><article class="panel"><h2>Mesures en écart avec la référence</h2><p>Température : écart absolu supérieur à 5 °C. Vent : plus de deux écarts-types au-dessus de la moyenne.</p><div id="anomalyTable"></div></article><article class="panel"><h2>Contrôles de la chaîne</h2><p>Les scénarios de test sont isolés dans des topics et chemins HDFS distincts.</p><div id="checks"></div></article></section>
+<footer>Open-Meteo · Réanalyse ERA5 · Seuils pédagogiques du TP · Actualisation toutes les 10 secondes <span id="updated"></span></footer>
+</main><script src="app.js"></script></body></html>

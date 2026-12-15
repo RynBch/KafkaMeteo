@@ -1,0 +1,25 @@
+{
+  "location": {
+    "city": "Paris",
+    "country": "France",
+    "country_code": "FR",
+    "latitude": 48.85341,
+    "longitude": 2.3488
+  },
+  "start_year": 2016,
+  "end_year": 2025,
+  "hours": 87672,
+  "source": "Open-Meteo archive ERA5",
+  "raw_files": [
+    "cache/FR/Paris/2016.json",
+    "cache/FR/Paris/2017.json",
+    "cache/FR/Paris/2018.json",
+    "cache/FR/Paris/2019.json",
+    "cache/FR/Paris/2020.json",
+    "cache/FR/Paris/2021.json",
+    "cache/FR/Paris/2022.json",
+    "cache/FR/Paris/2023.json",
+    "cache/FR/Paris/2024.json",
+    "cache/FR/Paris/2025.json"
+  ]
+}

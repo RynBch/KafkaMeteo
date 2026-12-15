@@ -1,0 +1,12 @@
+work/checkpoints/*
+!work/checkpoints/.gitkeep
+work/logs/*
+!work/logs/.gitkeep
+.ipynb_checkpoints/
+__pycache__/
+work/cache/
+tmp/
+work/debug_data.py
+work/.ipynb_checkpoints/
+work/artifacts/
+*.pyc

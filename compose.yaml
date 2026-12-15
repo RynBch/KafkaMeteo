@@ -1,0 +1,76 @@
+x-spark: &spark
+  image: kafka-meteo/pyspark:3.5.7
+  build: ./docker
+  volumes:
+    - ./work:/home/jovyan/work
+
+services:
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    hostname: namenode
+    ports: ["127.0.0.1:9870:9870", "127.0.0.1:9000:9000"]
+    volumes: ["hadoop_namenode:/hadoop/dfs/name", "./myhadoop:/myhadoop"]
+    environment:
+      CLUSTER_NAME: kafka-meteo
+    env_file: [./hadoop.env]
+
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    hostname: datanode
+    ports: ["127.0.0.1:9864:9864"]
+    depends_on: [namenode]
+    volumes: ["hadoop_datanode:/hadoop/dfs/data"]
+    environment:
+      SERVICE_PRECONDITION: "namenode:9870"
+    env_file: [./hadoop.env]
+
+  spark-master:
+    <<: *spark
+    hostname: spark-master
+    ports: ["127.0.0.1:8080:8080", "127.0.0.1:7077:7077"]
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master"]
+
+  spark-worker:
+    <<: *spark
+    hostname: spark-worker
+    depends_on: [spark-master]
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077", "--cores", "2", "--memory", "4G"]
+
+  pyspark-notebook:
+    <<: *spark
+    hostname: pyspark-notebook
+    depends_on: [spark-master, kafka, namenode, datanode]
+    ports: ["127.0.0.1:8888:8888", "127.0.0.1:4040-4042:4040-4042"]
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--no-browser", "--IdentityProvider.token=", "--ServerApp.root_dir=/home/jovyan/work"]
+
+  kafka:
+    image: apache/kafka:3.9.1
+    hostname: kafka
+    ports: ["127.0.0.1:9094:9094"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_RETENTION_BYTES: 1073741824
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+    volumes: ["kafka_data:/var/lib/kafka/data"]
+
+  dashboard:
+    <<: *spark
+    hostname: dashboard
+    depends_on: [namenode, datanode]
+    ports: ["127.0.0.1:8050:8050"]
+    command: ["python3", "dashboard/server.py", "--port", "8050"]
+
+volumes:
+  hadoop_namenode:
+  hadoop_datanode:
+  kafka_data:

@@ -1,0 +1,46 @@
+[
+  {
+    "country": "France",
+    "city": "Paris",
+    "day": "2019-07-25",
+    "value": 41.4,
+    "record": "hottest_day",
+    "unit": "celsius",
+    "reference_start": "2016-01-01 00:00:00",
+    "reference_end": "2025-12-31 23:00:00",
+    "event_id": "acba1d13a01662e6b1765dcea0fea7fb26150a002ca146a51ea5e05db531e151"
+  },
+  {
+    "country": "France",
+    "city": "Paris",
+    "day": "2018-02-28",
+    "value": -8.3,
+    "record": "coldest_day",
+    "unit": "celsius",
+    "reference_start": "2016-01-01 00:00:00",
+    "reference_end": "2025-12-31 23:00:00",
+    "event_id": "6faa225b35500cee2947defbd65c846f7c7c32f9a968504cb4a57593e291a45f"
+  },
+  {
+    "country": "France",
+    "city": "Paris",
+    "day": "2020-02-09",
+    "value": 29.8,
+    "record": "strongest_gust",
+    "unit": "m/s",
+    "reference_start": "2016-01-01 00:00:00",
+    "reference_end": "2025-12-31 23:00:00",
+    "event_id": "5e25e1c82af499d6f6c2b0b790954aa60e150dfcb63a84e97ee041ab92beca54"
+  },
+  {
+    "country": "France",
+    "city": "Paris",
+    "day": "2024-10-09",
+    "value": 63.400000000000006,
+    "record": "wettest_day",
+    "unit": "mm/day",
+    "reference_start": "2016-01-01 00:00:00",
+    "reference_end": "2025-12-31 23:00:00",
+    "event_id": "9810d681ed85ec0b02d23419be17ddcafd96747dd6547946694de9e5fbed4339"
+  }
+]

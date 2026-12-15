@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "messages_valides_et_deduplication": true,
+    "bornes_vent": true,
+    "bornes_chaleur": true,
+    "conversion_kmh_et_fahrenheit": true,
+    "messages_invalides_isoles": true,
+    "fenetres_glissantes": true,
+    "moyenne_temperature": true,
+    "anomalie_chaleur_detectee": true,
+    "anomalie_vent_detectee": true,
+    "frequence_alertes_detectee": true,
+    "sauvegarde_hdfs_sans_doublon": true,
+    "douze_profils_complets_valides": true,
+    "dix_annees_et_annees_bissextiles": true,
+    "mesure_normale_non_signalee": true
+  },
+  "passed": true,
+  "fixture_messages": 20,
+  "transformed_messages": 20,
+  "windows": 5,
+  "anomalies": 43,
+  "test_topics_prefix": "weather_test",
+  "test_hdfs_root": "/tests-data"
+}

@@ -1,0 +1,46 @@
+{
+  "city": "Paris",
+  "country": "France",
+  "country_code": "FR",
+  "latitude": 48.85341,
+  "longitude": 2.3488,
+  "event_id": "9d2932206e28232e646fcaf07c67494290da93cd442b59ff8bea22fbc3a6c118",
+  "event_time": "2026-12-15T13:15Z",
+  "ingested_at": "2026-12-15T13:23:19.281225Z",
+  "source": "open-meteo",
+  "is_test": false,
+  "temperature": 12.6,
+  "windspeed": 2.76,
+  "wind_gusts": 6.6,
+  "precipitation": 0.0,
+  "weather_code": 3,
+  "temperature_unit": "celsius",
+  "windspeed_unit": "m/s",
+  "raw": {
+    "latitude": 48.853382,
+    "longitude": 2.355208,
+    "generationtime_ms": 0.09703636169433594,
+    "utc_offset_seconds": 0,
+    "timezone": "GMT",
+    "timezone_abbreviation": "GMT",
+    "elevation": 43.0,
+    "current_units": {
+      "time": "iso8601",
+      "interval": "seconds",
+      "temperature_2m": "°C",
+      "wind_speed_10m": "m/s",
+      "wind_gusts_10m": "m/s",
+      "precipitation": "mm",
+      "weather_code": "wmo code"
+    },
+    "current": {
+      "time": "2026-12-15T13:15",
+      "interval": 900,
+      "temperature_2m": 12.6,
+      "wind_speed_10m": 2.76,
+      "wind_gusts_10m": 6.6,
+      "precipitation": 0.0,
+      "weather_code": 3
+    }
+  }
+}
